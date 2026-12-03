@@ -1,0 +1,51 @@
+PAKET 15 AI AGENT KOPERASI DESA (gratis) · dari @malikisaputra
+Contoh fiktif: Koperasi Desa Merah Putih Sukamaju · kantor AI 3D 3 lantai
+
+Isi:
+- CLAUDE.md / AGENTS.md   aturan bersama + LARANGAN (tidak menyetujui pinjaman, tidak mendiagnosis,
+                          tidak meresepkan obat, tidak mengirim pesan, tanpa nominal uang)
+- .claude/agents/         15 agent untuk Claude Code
+- .opencode/agent/        15 agent yang sama untuk OpenCode (model gratis)
+- .claude/skills/kantor-ai-koperasi/  skill: minta Claude Code "pakai skill kantor-ai-koperasi"
+                          untuk menyesuaikan 15 agent dengan data koperasimu
+- LANGKAH.md              4 perintah: lantai 1, lantai 2, lantai 3, rapat
+- data/                   13 file data contoh (sembako, stok, gudang, suhu cold storage, antar, WA,
+                          simpan pinjam, anggota, klinik, apotek, transaksi, harga, promo)
+- contoh-hasil/           hasil uji asli 12 Nov 2026 (Claude Code, 15/15)
+- Kantor AI 3D (src/, index.html, package.json): gedung merah-putih 3 lantai, 15 agent
+
+Lantai 1 · layanan anggota: sembako, stok, gudang, logistik, cs
+Lantai 2 · keuangan & kesehatan: simpanpinjam, anggota, klinik, apotek, pembukuan
+Lantai 3 · pengurus: harga, konten, desain, laporan, ketua
+
+Cara pakai (Claude Code, butuh paket Pro):
+1. Ganti isi data/ dengan data koperasimu (format sama). Jangan tulis nominal uang.
+   (Folder .claude tersembunyi di Mac: Cmd + Shift + titik di Finder.)
+2. Buka Terminal di folder ini, ketik: claude
+3. Jalankan per lantai, satu perintah per tahap (lihat LANGKAH.md), jangan 15 agent sekaligus:
+   "Kerjakan Tahap 1 saja: panggil subagent sembako, stok, gudang, logistik, cs."
+   lalu Tahap 2, Tahap 3, dan Tahap 4 (laporan, lalu ketua).
+4. Hasil ada di folder hasil/. Laporan gabungan: hasil/laporan.json.
+
+Opsi gratis (OpenCode):
+- Pasang OpenCode, buka folder ini, ketik: opencode   (agent ada di .opencode/agent/)
+- Cek model gratis yang aktif: opencode models. Kalau satu model macet, ganti model lain.
+- Di uji kami, GLM 5.3 Flash gratis menyelesaikan 11 dari 15 agent sebelum kena batas waktu.
+
+Lihat kantornya (butuh Node.js):
+1. Salin laporan agentmu: cp hasil/laporan.json src/laporan.json
+2. npm install, lalu npm run dev, buka http://localhost:5173
+3. Rekam jadi video reels: npm run rekam -- kantor.mp4 (butuh Chrome + ffmpeg)
+
+PENTING: AI hanya membuat draf. Pinjaman, pengobatan, dan pesan ke anggota tetap diputuskan pengurus.
+Data dan koperasi di paket ini fiktif. Gedung 3 lantai = ilustrasi kantor AI (gerai Kopdes asli 1 lantai).
+Tanpa logo resmi Kopdes Merah Putih.
+
+Lisensi: gratis dipakai dan diubah. Kredit "Template oleh Maliki Saputra (@malikisaputra)" wajib dipertahankan.
+Tidak untuk diperjualbelikan.
+
+---
+Template oleh Maliki Saputra (@malikisaputra) — https://malikisaputra.biz.id
+Gratis, Lisensi Nonkomersial Maliki Studio 1.0: boleh dipakai untuk belajar, pribadi,
+atau usaha/organisasimu sendiri; wajib cantumkan kredit; DILARANG dijual, dijual ulang,
+atau dipakai untuk jasa berbayar ke pihak lain. Lihat file LICENSE.
